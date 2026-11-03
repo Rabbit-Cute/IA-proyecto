@@ -14,5 +14,8 @@ Aristas = [
     Arista(origen="Talleres", destino="San_Bernabe", coste=2, tipo="adyacente"),
     # 2 forma de hacer 
     Arista("San_Bernabe", "Talleres", 2, "adyacente") 
+    #TODO: los aristas que queda :
+
+
 ]
 
