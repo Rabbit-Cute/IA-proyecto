@@ -11,7 +11,8 @@ class Arista:
 # todos los str sin acentos!!!
 
 Aristas = [
-    Arista(origen="Talleres", destino="San Bernabe", coste=1, tipo="adyacente"),
-    Arista(origen="San Bernabe", destino="Talleres", coste=1, tipo="adyacente")
+    Arista(origen="Talleres", destino="San_Bernabe", coste=2, tipo="adyacente"),
+    # 2 forma de hacer 
+    Arista("San_Bernabe", "Talleres", 2, "adyacente") 
 ]
 
