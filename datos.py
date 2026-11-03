@@ -67,8 +67,22 @@ Aristas = [
     Arista(origen="Exposicion_L1", destino="LerdoDeTejada_L1", coste=2, tipo="adyacente"),
 
     #----LÍNEA 2----
-
+    Arista(origen="Sendero_L2", destino="SantiagoTapia_L2", coste=2, tipo="adyacente"),
+    Arista(origen="SantiagoTapia_L2", destino="Sendero_L2", coste=2, tipo="adyacente"),
+    
     #----LÍNEA 3----
-
+    Arista(origen="GeneralIZaragoza_L3", destino="SantaLucia_L3", coste=3, tipo="adyacente"),
+    Arista(origen="SantaLucia_L3", destino="GeneralIZaragoza_L3", coste=3, tipo="adyacente"),
+    
+    #----TRANSBORDOS----
+    Arista(origen="Cuauhtemoc_L1", destino="Cuauhtemoc_L2", coste=2, tipo="transbordo"),
+    Arista(origen="Cuauhtemoc_L2", destino="Cuauhtemoc_L1", coste=2, tipo="transbordo"),
+    
+    Arista(origen="GeneralIZaragoza_L2", destino="GeneralIZaragoza_L3", coste=2, tipo="transbordo"),
+    Arista(origen="GeneralIZaragoza_L3", destino="GeneralIZaragoza_L2", coste=2, tipo="transbordo"),
+    
+    Arista(origen="FelixUrestiGomez_L1", destino="FelixUrestiGomez_L3", coste=2, tipo="transbordo"),
+    Arista(origen="FelixUrestiGomez_L3", destino="FelixUrestiGomez_L1", coste=2, tipo="transbordo")
+]
 ]
 
