@@ -42,23 +42,29 @@ def calcular_h(nodo_actual, destino, distancias):
     estimacion = estFaltantes * COSTE_MINIMO_GLOBAL
     lineaAct = nodo_actual.split("_")[-1]   # Extraemos la línea del nodo actual
     lineaDest = destino.split("_")[-1]      # Extraemos la línea del destino
+    
     # Si la línea actual es diferente a la línea del destino, sumamos la penalización por transbordo
     if lineaAct != lineaDest: estimacion += PENALIZACION_TRANSBORDO
+    
     return estimacion
 
 # ALGORITMO A*
 # Devuelve el camino más corto y su coste desde origen hasta destino
 def a_estrella(origen, destino):
     if origen == destino: return [origen], 0
+    
     distancias = calcular_distancias(destino)
     if origen not in distancias: return None, float('inf')
+    
     # Costes reales acumulados
     gCoste = {nodo: float('inf') for nodo in NODOS}    # Se inicializan todos los costes a infinito
     gCoste[origen] = 0 # El coste del nodo origen es 0
+    
     # Reconstrucción del camino
     padres = {origen: None} # El origen no tiene padre
     frontera = []   # Cola de prioridad: (f(n), g(n), nodo)
     hInicial = calcular_h(origen, destino, distancias) # Estimación inicial h(n) para el nodo origen
+    
     # Agregamos el nodo origen a la frontera, como g(origen) = 0, f(origen) = h(origen)
     heapq.heappush(frontera, (hInicial, 0, origen))
 
