@@ -1,19 +1,15 @@
-import heapq                        # Importación de la biblioteca heapq para la cola de prioridad
-from collections import deque       # Importación de deque para la cola de exploración
-from datos import Aristas, Arista   # Importación de la lista de aristas y la clase Arista desde el archivo datos.py
+import heapq
+from collections import deque
+from datos import Aristas, Arista
 
 # CONSTRUCCIÓN DEL GRAFO
 GRAFO = {}      # Diccionario grafo, donde las claves son los nodos y los valores son listas de aristas salientes
 INVERSO = {}    # Diccionario grafo inverso, donde las claves son los nodos y los valores son listas de aristas entrantes
 NODOS = set()   # Conjunto para almacenar todos los nodos del grafo
 
-# Recorremos todas las aristas para construir el grafo y el grafo inverso y almacenar todos los nodos
 for arista in Aristas:  
-    if arista.origen not in GRAFO:
-        GRAFO[arista.origen] = []
-
-    if arista.destino not in INVERSO:
-        INVERSO[arista.destino] = []
+    if arista.origen not in GRAFO: GRAFO[arista.origen] = []
+    if arista.destino not in INVERSO: INVERSO[arista.destino] = []
 
     GRAFO[arista.origen].append(arista)
     INVERSO[arista.destino].append(arista.origen)
@@ -24,15 +20,12 @@ for arista in Aristas:
 # FUNCIÓN AUXILIAR PARA CALCULAR DISTANCIAS MÍNIMAS
 # Hace una Búsqueda en Anchura (BFS) sobre el grafo inverso partiendo del destino
 def calcular_distancias(destino):
-
     distancias = {destino: 0}
     cola = deque([destino])
 
     while cola:
         nodo_actual = cola.popleft()
-
         for vecino in INVERSO.get(nodo_actual, []):
-
             if vecino not in distancias:
                 distancias[vecino] = distancias[nodo_actual] + 1
                 cola.append(vecino)
@@ -40,115 +33,68 @@ def calcular_distancias(destino):
     return distancias
 
 # FUNCIÓN HEURÍSTICA h(n)
-COSTE_MINIMO_GLOBAL = 1.0       # Coste mínimo de cualquier arista en el grafo
-PENALIZACION_TRANSBORDO = 5     # Penalización por transbordo
+COSTE_MINIMO_GLOBAL = 1.0
+PENALIZACION_TRANSBORDO = 5
 
 # Calcula la estimación h(n) del coste restante desde nodo_actual hasta destino
 def calcular_h(nodo_actual, destino, distancias):
-    # Obtenemos cuántas estaciones faltan como mínimo. Si el nodo no está, devolvemos infinito
-    estaciones_faltantes = distancias.get(
-        nodo_actual, float('inf')
-    )
-
-    estimacion = estaciones_faltantes * COSTE_MINIMO_GLOBAL
-
-    linea_actual = nodo_actual.split("_")[-1]   # Extraemos la línea del nodo actual
-    linea_destino = destino.split("_")[-1]      # Extraemos la línea del destino
-
+    estFaltantes = distancias.get(nodo_actual, float('inf'))
+    estimacion = estFaltantes * COSTE_MINIMO_GLOBAL
+    lineaAct = nodo_actual.split("_")[-1]   # Extraemos la línea del nodo actual
+    lineaDest = destino.split("_")[-1]      # Extraemos la línea del destino
     # Si la línea actual es diferente a la línea del destino, sumamos la penalización por transbordo
-    if linea_actual != linea_destino:
-        estimacion += PENALIZACION_TRANSBORDO
-
+    if lineaAct != lineaDest: estimacion += PENALIZACION_TRANSBORDO
     return estimacion
 
 # ALGORITMO A*
 # Devuelve el camino más corto y su coste desde origen hasta destino
 def a_estrella(origen, destino):
-
-    if origen == destino:
-        return [origen], 0
-
-    # Calculamos las distancias heurísticas
+    if origen == destino: return [origen], 0
     distancias = calcular_distancias(destino)
-
-    # Si el origen no es alcanzable desde el destino, no hay camino
-    if origen not in distancias:
-        return None, float('inf')
-
+    if origen not in distancias: return None, float('inf')
     # Costes reales acumulados
-    g_coste = {nodo: float('inf') for nodo in NODOS}    # Se inicializan todos los costes a infinito
-    g_coste[origen] = 0                                 # El coste del nodo origen es 0
-
+    gCoste = {nodo: float('inf') for nodo in NODOS}    # Se inicializan todos los costes a infinito
+    gCoste[origen] = 0 # El coste del nodo origen es 0
     # Reconstrucción del camino
-    padres = {origen: None}                             # El origen no tiene padre
-
-    # Cola de prioridad: (f(n), g(n), nodo)
-    frontera = []
-
-    # Estimación inicial h(n) para el nodo origen
-    h_inicial = calcular_h(origen, destino, distancias)
-
+    padres = {origen: None} # El origen no tiene padre
+    frontera = []   # Cola de prioridad: (f(n), g(n), nodo)
+    hInicial = calcular_h(origen, destino, distancias) # Estimación inicial h(n) para el nodo origen
     # Agregamos el nodo origen a la frontera, como g(origen) = 0, f(origen) = h(origen)
-    heapq.heappush(
-        frontera,
-        (h_inicial, 0, origen)
-    )
+    heapq.heappush(frontera, (hInicial, 0, origen))
 
     while frontera:
-
-        # Extraemos el nodo con el menor coste f(n) de la frontera
-        f_actual, g_actual, nodo_actual = heapq.heappop(frontera)
-
-        # Ignoramos entradas desactualizadas
-        if g_actual != g_coste[nodo_actual]:
-            continue
-
+        fActual, gActual, nodoActual = heapq.heappop(frontera)   # Extraemos el nodo con el menor coste f(n) de la frontera
+        if gActual != gCoste[nodoActual]: continue   # Ignoramos entradas desactualizadas
+        
         # Si hemos alcanzado el destino, entonces reconstruimos el camino
-        if nodo_actual == destino:
-
+        if nodoActual == destino:
             camino = []
             actual = destino
-
             # Reconstruimos el camino desde el destino hasta el origen (None)
             while actual is not None:
                 camino.append(actual)
                 actual = padres[actual]
+            
+            camino.reverse()    # Invertimos el camino para que vaya del origen al destino
 
-            # Invertimos el camino para que vaya del origen al destino
-            camino.reverse()
-
-            return camino, g_coste[destino]
+            return camino, gCoste[destino]
 
         # Exploramos los vecinos
-        for arista in GRAFO.get(nodo_actual, []):
-
+        for arista in GRAFO.get(nodoActual, []):
             vecino = arista.destino
-
-            # Coste real de la arista
-            coste_arista = arista.coste
-
-            if arista.tipo == "transbordo":
-                coste_arista += PENALIZACION_TRANSBORDO
-
-            # Calculamos el nuevo coste acumulado
-            nuevo_g = g_actual + coste_arista
+            costeArista = arista.coste     # Coste real de la arista
+            if arista.tipo == "transbordo": costeArista += PENALIZACION_TRANSBORDO
+            gNuevo = gActual + costeArista    # Calculamos el nuevo coste acumulado
 
             # Si encontramos un camino más barato, actualizamos
-            if nuevo_g < g_coste[vecino]:
-
-                g_coste[vecino] = nuevo_g
-                padres[vecino] = nodo_actual
-
+            if gNuevo < gCoste[vecino]:
+                gCoste[vecino] = gNuevo
+                padres[vecino] = nodoActual
                 # Calculamos f(n) = g(n) + h(n)
-                h_vecino = calcular_h(vecino, destino, distancias)
-
-                f_vecino = nuevo_g + h_vecino
-
+                hVecino = calcular_h(vecino, destino, distancias)
+                fVecino = gNuevo + hVecino
                 # Agregamos el vecino a la frontera con su coste f(n)
-                heapq.heappush(
-                    frontera,
-                    (f_vecino, nuevo_g, vecino)
-                )
+                heapq.heappush(frontera, (fVecino, gNuevo, vecino))
 
     return None, float('inf')   # Si la cola se vacía y no encontramos el destino, no hay camino
 
