@@ -2,7 +2,7 @@ from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 from typing import List
 from datos import Aristas
-from costes_Aestrella import GRAFO, a_estrella
+from costesAestrella import GRAFO, a_estrella
 
 app = FastAPI()
 
@@ -40,7 +40,7 @@ def calcular_ruta(req: RutaRequest):
     mejor_camino = None
     mejor_coste = float('inf')
 
-    for start in inicios:
+    for start in inicios: 
         for end in fines:
             camino, coste = a_estrella(start, end)
             if camino is not None and coste < mejor_coste:
