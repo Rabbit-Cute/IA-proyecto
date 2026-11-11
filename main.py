@@ -1,7 +1,6 @@
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 from typing import List
-from datos import Aristas
 from costesAestrella import GRAFO, a_estrella
 
 app = FastAPI()
