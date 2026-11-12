@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Metrorrey</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="titulo">
+        <span class="nombre"><span class="m">M</span>ETRORREY</span>
+    </header>
+
+    <div class="entorno">
+        <div class="panel">
+            <h1>Buscar Ruta</h1>
+            <div class="grupo">
+                <label for="origen">Estacion de origen</label>
+                <select id="origen">
+                    <option value="" selected disabled hidden>-- Selecciona origen --</option>
+
+                    <optgroup label="Línea 1 (Amarilla)">
+                        <option value="Talleres">Talleres</option>
+                        <option value="SanBernabe">San Bernabé</option>
+                        <option value="UnidadModelo">Unidad Modelo</option>
+                        <option value="Aztlan">Aztlán</option>
+                        <option value="Penitenciaria">Penitenciaría</option>
+                        <option value="AlfonsoReyes">Alfonso Reyes</option>
+                        <option value="Mitras">Mitras</option>
+                        <option value="SimonBolivar">Simón Bolívar</option>
+                        <option value="Hospital">Hospital</option>
+                        <option value="Edison">Edison</option>
+                        <option value="Central">Central</option>
+                        <option value="Cuauhtemoc">Cuauhtémoc (Transbordo)</option>
+                        <option value="DelGolfo">Del Golfo</option>
+                        <option value="FelixUGomez">Félix U. Gómez (Transbordo)</option>
+                        <option value="ParqueFundidora">Parque Fundidora</option>
+                        <option value="YGriega">Y Griega</option>
+                        <option value="EloyCavazos">Eloy Cavazos</option>
+                        <option value="LerdoDeTejada">Lerdo de Tejada</option>
+                        <option value="Exposicion">Exposición</option>
+                    </optgroup>
+
+                    <optgroup label="Línea 2 (Verde)">
+                        <option value="Sendero">Sendero</option>
+                        <option value="SantiagoTapia">Santiago Tapia</option>
+                        <option value="SanNicolas">San Nicolás</option>
+                        <option value="Anahuac">Anáhuac</option>
+                        <option value="Universidad">Universidad</option>
+                        <option value="NinosHeroes">Niños Héroes</option>
+                        <option value="Regina">Regina</option>
+                        <option value="GeneralAnaya">Gral. Anaya</option>
+                        <option value="Cuauhtemoc">Cuauhtémoc (Transbordo)</option>
+                        <option value="Alameda">Alameda</option>
+                        <option value="Fundadores">Fundadores</option>
+                        <option value="PadreMier">Padre Mier</option>
+                        <option value="GeneralIZaragoza">Gral. I. Zaragoza (Transbordo)</option>
+                    </optgroup>
+
+                    <optgroup label="Línea 3 (Roja)">
+                        <option value="GeneralIZaragoza">Gral. I. Zaragoza (Transbordo)</option>
+                        <option value="SantaLucia">Santa Lucía</option>
+                        <option value="ColoniaObrera">Col. Obrera</option>
+                        <option value="FelixUGomez">Félix U. Gómez (Transbordo)</option>
+                        <option value="Metalurgicos">Metalúrgicos</option>
+                        <option value="Moderna">Col. Moderna</option>
+                        <option value="RuizCortines">Ruiz Cortines</option>
+                        <option value="LosAngeles">Los Ángeles</option>
+                        <option value="HospitalMetropolitano">Hospital Metropolitano</option>
+                    </optgroup>
+                </select>
+            </div>
+
+            <!--<div class="grupo">
+                <div class="pref">
+                    <label for="ET">Evitar Trasbordos</label>
+                    <input type="checkbox" id="ET">
+                </div>
+                <div class="pref">
+                    <label for="T">Tiempo</label>
+                    <input type="checkbox" id="T">
+                </div>
+                <div class="pref">
+                    <label for="AC">Accesibilidad</label>
+                    <input type="checkbox" id="AC">
+                </div>
+            </div>-->
+
+            <div class="grupo">
+                <label for="destino">Estacion de destino</label>
+                <select id="destino">
+                    <option value="" selected disabled hidden>-- Selecciona Destino --</option>
+
+                    <optgroup label="Línea 1 (Amarilla)">
+                        <option value="Talleres">Talleres</option>
+                        <option value="SanBernabe">San Bernabé</option>
+                        <option value="UnidadModelo">Unidad Modelo</option>
+                        <option value="Aztlan">Aztlán</option>
+                        <option value="Penitenciaria">Penitenciaría</option>
+                        <option value="AlfonsoReyes">Alfonso Reyes</option>
+                        <option value="Mitras">Mitras</option>
+                        <option value="SimonBolivar">Simón Bolívar</option>
+                        <option value="Hospital">Hospital</option>
+                        <option value="Edison">Edison</option>
+                        <option value="Central">Central</option>
+                        <option value="Cuauhtemoc">Cuauhtémoc (Transbordo)</option>
+                        <option value="DelGolfo">Del Golfo</option>
+                        <option value="FelixUGomez">Félix U. Gómez (Transbordo)</option>
+                        <option value="ParqueFundidora">Parque Fundidora</option>
+                        <option value="YGriega">Y Griega</option>
+                        <option value="EloyCavazos">Eloy Cavazos</option>
+                        <option value="LerdoDeTejada">Lerdo de Tejada</option>
+                        <option value="Exposicion">Exposición</option>
+                    </optgroup>
+
+                    <optgroup label="Línea 2 (Verde)">
+                        <option value="Sendero">Sendero</option>
+                        <option value="SantiagoTapia">Santiago Tapia</option>
+                        <option value="SanNicolas">San Nicolás</option>
+                        <option value="Anahuac">Anáhuac</option>
+                        <option value="Universidad">Universidad</option>
+                        <option value="NinosHeroes">Niños Héroes</option>
+                        <option value="Regina">Regina</option>
+                        <option value="GeneralAnaya">Gral. Anaya</option>
+                        <option value="Cuauhtemoc">Cuauhtémoc (Transbordo)</option>
+                        <option value="Alameda">Alameda</option>
+                        <option value="Fundadores">Fundadores</option>
+                        <option value="PadreMier">Padre Mier</option>
+                        <option value="GeneralIZaragoza">Gral. I. Zaragoza (Transbordo)</option>
+                    </optgroup>
+
+                    <optgroup label="Línea 3 (Roja)">
+                        <option value="GeneralIZaragoza">Gral. I. Zaragoza (Transbordo)</option>
+                        <option value="SantaLucia">Santa Lucía</option>
+                        <option value="ColoniaObrera">Col. Obrera</option>
+                        <option value="FelixUGomez">Félix U. Gómez (Transbordo)</option>
+                        <option value="Metalurgicos">Metalúrgicos</option>
+                        <option value="Moderna">Col. Moderna</option>
+                        <option value="RuizCortines">Ruiz Cortines</option>
+                        <option value="LosAngeles">Los Ángeles</option>
+                        <option value="HospitalMetropolitano">Hospital Metropolitano</option>
+                    </optgroup>
+                </select>
+            </div>
+
+            <div class="grupo">
+                <label for="tiempo">Fecha y hora de salida</label>
+                <div class="fecha">
+                    <input type="datetime-local" id="tiempo">
+                    <button type="button" id="hora" class="secundario">Ahora</button>
+                </div>
+            </div>
+
+            <div class="grupo">
+                <button id="calcular">Calcular Ruta</button>
+            </div>
+
+            <div class="resultado" id="resultado">
+                <p>Tiempo tardado: <span id="res-coste">-</span> min</p>
+                <p>Transbordos: <span id="res-transbordos">-</span></p>
+                <p>Llegada estimada: <span id="res-llegada">-</span></p>
+                <p id="res-camino"></p>
+            </div>
+        </div>
+        <div class="mapa">
+            <h1>Mapa De La Red</h1>
+            <img src="MapaMetroMonterrey.png" alt="Mapa de la red Metrorrey">
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+
+</html>
