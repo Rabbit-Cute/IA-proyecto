@@ -2,9 +2,17 @@ from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 from typing import List
 from costesAestrella import GRAFO, a_estrella
+from fastapi.middleware.cors import CORSMiddleware 
 
 app = FastAPI()
 
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],      
+    allow_credentials=True,
+    allow_methods=["*"],      
+    allow_headers=["*"],      
+)
 
 class RutaRequest(BaseModel):
     inicio: str
