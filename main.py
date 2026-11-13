@@ -22,7 +22,38 @@ class RutaRequest(BaseModel):
 class RutaResponse(BaseModel):
     camino: List[str]
     costo_total: float
-    mensaje: str
+    result: List[dict]
+
+
+def transborsoRuta(route):
+    rutaTransborso = []
+    origen, currentLine = route[0].split("_")
+
+    # buscar transbordo
+    for i in range(len(route) - 1):
+        _, currentLine = route[i].split("_")
+        nextStation, nextLinea = route[i+1].split("_")
+        
+        # si cambia linea -> transbordo
+        if currentLine != nextLinea:
+            rutaTransborso.append({
+                "origen": origen,
+                "transbordo": nextStation,
+                "destino": nextStation,
+                "linea": currentLine
+            })
+            origen = nextStation
+
+    destino,finalLine = route[-1].split("_")
+    if origen != destino or not rutaTransborso:
+        rutaTransborso.append({
+            "origen": origen,
+            "transbordo": None,
+            "destino": destino,
+            "linea": finalLine
+        })
+
+    return rutaTransborso
 
 
 @app.post("/ruta")
@@ -44,19 +75,20 @@ def calcular_ruta(req: RutaRequest):
     if not inicios or not fines:
         raise HTTPException(status_code=400, detail="El nombre de la estación no existe")
 
-    mejor_camino = None
-    mejor_coste = float('inf')
+    bestCamino = None
+    bestCoste = float('inf')
 
     for start in inicios: 
         for end in fines:
             camino, coste = a_estrella(start, end)
-            if camino is not None and coste < mejor_coste:
-                mejor_coste = coste
-                mejor_camino = camino
+            if camino is not None and coste < bestCoste:
+                bestCoste = coste
+                bestCamino = camino
 
-    if mejor_camino is None:
+    if bestCamino is None:
         raise HTTPException(status_code=404, detail="No se encontró ruta")
 
-    camino_limpio = [estacion.split("_")[0] for estacion in mejor_camino]
+    camino_limpio = [estacion.split("_")[0] for estacion in bestCamino]
 
-    return {"camino": camino_limpio,"costo_total": mejor_coste}
+    transRuta = transborsoRuta(bestCamino)
+    return {"camino": camino_limpio,"costo_total": bestCoste,"result": transRuta}
