@@ -92,3 +92,12 @@ def calcular_ruta(req: RutaRequest):
 
     transRuta = transborsoRuta(bestCamino)
     return {"camino": camino_limpio,"costo_total": bestCoste,"result": transRuta}
+
+@app.get("/estaciones")
+def obtener_estaciones():
+    estaciones = set()
+    for nodo in GRAFO.keys():
+        nombre_limpio = nodo.split("_")[0]
+        estaciones.add(nombre_limpio)
+    
+    return {"estaciones": sorted(list(estaciones))}
