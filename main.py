@@ -1,8 +1,10 @@
+import re
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 from typing import List
 from costesAestrella import GRAFO, a_estrella
 from fastapi.middleware.cors import CORSMiddleware 
+from datos import NOMBRES, PUNTOS
 
 app = FastAPI()
 
@@ -13,6 +15,11 @@ app.add_middleware(
     allow_methods=["*"],      
     allow_headers=["*"],      
 )
+
+def nombre_de(nid):
+    if nid in NOMBRES:
+        return NOMBRES[nid]
+    return re.sub(r"(?<!^)(?=[A-Z])", " ", nid)
 
 class RutaRequest(BaseModel):
     inicio: str
@@ -95,9 +102,19 @@ def calcular_ruta(req: RutaRequest):
 
 @app.get("/estaciones")
 def obtener_estaciones():
-    estaciones = set()
+    salida = []
+
     for nodo in GRAFO.keys():
-        nombre_limpio = nodo.split("_")[0]
-        estaciones.add(nombre_limpio)
-    
-    return {"estaciones": sorted(list(estaciones))}
+        nombre, linea = nodo.split("_")
+
+        x, y = PUNTOS.get(nombre, [None, None])
+
+        salida.append({
+            "id": nombre,
+            "nombre": nombre_de(nombre),
+            "linea": linea,
+            "x": x,
+            "y": y,
+        })
+
+    return salida
