@@ -1,57 +1,35 @@
-const lineas = [
-    { id: "L1", nombre: "Línea 1", estaciones: [
-        ["Talleres", "Talleres"], ["SanBernabe", "San Bernabé"],
-        ["UnidadModelo", "Unidad Modelo"], ["Aztlan", "Aztlán"],
-        ["Penitenciaria", "Penitenciaría"], ["AlfonsoReyes", "Alfonso Reyes"],
-        ["Mitras", "Mitras"], ["SimonBolivar", "Simón Bolívar"],
-        ["Hospital", "Hospital"], ["Edison", "Edison"],
-        ["Central", "Central"], ["Cuauhtemoc", "Cuauhtémoc"],
-        ["DelGolfo", "Del Golfo"], ["FelixUGomez", "Félix U. Gómez"],
-        ["ParqueFundidora", "Parque Fundidora"], ["YGriega", "Y Griega"],
-        ["EloyCavazos", "Eloy Cavazos"], ["LerdoDeTejada", "Lerdo de Tejada"],
-        ["Exposicion", "Exposición"]
-    ] },
-    { id: "L2", nombre: "Línea 2", estaciones: [
-        ["Sendero", "Sendero"], ["SantiagoTapia", "Santiago Tapia"],
-        ["SanNicolas", "San Nicolás"], ["Anahuac", "Anáhuac"],
-        ["Universidad", "Universidad"], ["NinosHeroes", "Niños Héroes"],
-        ["Regina", "Regina"], ["GeneralAnaya", "Gral. Anaya"],
-        ["Cuauhtemoc", "Cuauhtémoc"], ["Alameda", "Alameda"],
-        ["Fundadores", "Fundadores"], ["PadreMier", "Padre Mier"],
-        ["GeneralIZaragoza", "Gral. I. Zaragoza"]
-    ] },
-    { id: "L3", nombre: "Línea 3", estaciones: [
-        ["GeneralIZaragoza", "Gral. I. Zaragoza"], ["SantaLucia", "Santa Lucía"],
-        ["ColoniaObrera", "Col. Obrera"], ["FelixUGomez", "Félix U. Gómez"],
-        ["Metalurgicos", "Metalúrgicos"], ["Moderna", "Col. Moderna"],
-        ["RuizCortines", "Ruiz Cortines"], ["LosAngeles", "Los Ángeles"],
-        ["HospitalMetropolitano", "Hospital Metropolitano"]
-    ] }
-];
-
+let lineas = [];
 const nombres = {};
+const puntos = {};
 
-for (let linea of lineas) {
-    for (let estacion of linea.estaciones) {
-        nombres[estacion[0]] = estacion[1];
+async function cargarEstaciones() {
+    const res = await fetch("http://127.0.0.1:8000/estaciones");
+    const datos = await res.json();
+
+    lineas = [
+        { id: "L1", nombre: "Línea 1", estaciones: [] },
+        { id: "L2", nombre: "Línea 2", estaciones: [] },
+        { id: "L3", nombre: "Línea 3", estaciones: [] }
+    ];
+
+    for (let i = 0; i < datos.length; i++) {
+        const estacion = datos[i];
+
+        for (let j = 0; j < lineas.length; j++) {
+            if (lineas[j].id === estacion.linea) {
+                lineas[j].estaciones.push([estacion.id, estacion.nombre]);
+            }
+        }
+
+        nombres[estacion.id] = estacion.nombre;
+        if (estacion.x !== null) {
+            puntos[estacion.id] = [estacion.x, estacion.y]; 
+        }
+
     }
 }
 
-const puntos = {
-    Talleres:[297,193], SanBernabe:[326,219], UnidadModelo:[355,241],
-    Aztlan:[382,262], Penitenciaria:[433,293], AlfonsoReyes:[433,322],
-    Mitras:[433,355], SimonBolivar:[433,391], Hospital:[432,429],
-    Edison:[463,429], Central:[503,429], Cuauhtemoc:[538,438],
-    DelGolfo:[584,453], FelixUGomez:[633,460], ParqueFundidora:[680,480],
-    YGriega:[724,491], EloyCavazos:[773,503], LerdoDeTejada:[810,503],
-    Exposicion:[849,503], Sendero:[630,123], SantiagoTapia:[629,155],
-    SanNicolas:[615,190], Anahuac:[598,240], Universidad:[582,278],
-    NinosHeroes:[566,314], Regina:[556,355], GeneralAnaya:[547,391],
-    Alameda:[537,481], Fundadores:[534,513], PadreMier:[545,548],
-    GeneralIZaragoza:[574,545], SantaLucia:[607,523],
-    ColoniaObrera:[617,497], Metalurgicos:[639,424], Moderna:[649,387],
-    RuizCortines:[683,366], LosAngeles:[713,343], HospitalMetropolitano:[739,323]
-};
+cargarEstaciones();
 
 const selectOrigen = document.getElementById("origen");
 const selectDestino = document.getElementById("destino");
@@ -406,75 +384,3 @@ boton.addEventListener("click", async () => {
         boton.textContent = "Calcular Ruta";
     }
 });
-
-const mapaVentana = document.getElementById("mapaVentana");
-const mapaVisual = document.getElementById("mapaVisual");
-const nivelZoom = document.getElementById("nivelZoom");
-
-let zoomMapa = 100;
-
-function cambiarZoom(nuevoZoom) {
-    if (nuevoZoom < 75 || nuevoZoom > 200) return;
-    let centroX = mapaVentana.scrollLeft + mapaVentana.clientWidth / 2;
-    let centroY = mapaVentana.scrollTop + mapaVentana.clientHeight / 2;
-    let cambio = nuevoZoom / zoomMapa;
-
-    zoomMapa = nuevoZoom;
-
-    mapaVisual.style.width = zoomMapa + "%";
-    mapaVisual.style.margin = zoomMapa < 100 ? "0 auto" : "0";
-
-    nivelZoom.textContent = zoomMapa + " %";
-
-    mapaVentana.classList.toggle("ampliado", zoomMapa > 100);
-
-    mapaVentana.scrollLeft =
-        centroX * cambio - mapaVentana.clientWidth / 2;
-
-    mapaVentana.scrollTop =
-        centroY * cambio - mapaVentana.clientHeight / 2;
-}
-
-document.getElementById("acercarMapa").addEventListener("click", () => {
-    cambiarZoom(zoomMapa + 25);
-});
-
-document.getElementById("alejarMapa").addEventListener("click", () => {
-    cambiarZoom(zoomMapa - 25);
-});
-
-document.getElementById("reiniciarMapa").addEventListener("click", () => {
-    cambiarZoom(100);
-});
-
-let arrastrando = false;
-let xAnterior = 0;
-let yAnterior = 0;
-
-mapaVentana.addEventListener("pointerdown", (evento) => {
-    if (zoomMapa <= 100) return;
-
-    arrastrando = true;
-    xAnterior = evento.clientX;
-    yAnterior = evento.clientY;
-
-    mapaVentana.classList.add("arrastrando");
-    mapaVentana.setPointerCapture(evento.pointerId);
-});
-
-mapaVentana.addEventListener("pointermove", (evento) => {
-    if (!arrastrando) return;
-
-    mapaVentana.scrollLeft -= evento.clientX - xAnterior;
-    mapaVentana.scrollTop -= evento.clientY - yAnterior;
-
-    xAnterior = evento.clientX;
-    yAnterior = evento.clientY;
-});
-
-for (let tipo of ["pointerup", "pointercancel"]) {
-    mapaVentana.addEventListener(tipo, () => {
-        arrastrando = false;
-        mapaVentana.classList.remove("arrastrando");
-    });
-}
