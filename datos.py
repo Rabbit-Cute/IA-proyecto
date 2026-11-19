@@ -1,3 +1,4 @@
+import re
 from dataclasses import dataclass
 
 @dataclass
@@ -138,3 +139,48 @@ Aristas = [
     Arista(origen="FelixUGomez_L3", destino="FelixUGomez_L1", coste=2, tipo="transbordo")
 ]
 
+
+NOMBRES = {
+    "SanBernabe": "San Bernabé",
+    "Aztlan": "Aztlán",
+    "Penitenciaria": "Penitenciaría",
+    "SimonBolivar": "Simón Bolívar",
+    "Cuauhtemoc": "Cuauhtémoc",
+    "FelixUGomez": "Félix U. Gómez",
+    "Exposicion": "Exposición",
+    "SanNicolas": "San Nicolás",
+    "Anahuac": "Anáhuac",
+    "NinosHeroes": "Niños Héroes",
+    "GeneralAnaya": "Gral. Anaya",
+    "GeneralIZaragoza": "Gral. I. Zaragoza",
+    "SantaLucia": "Santa Lucía",
+    "Metalurgicos": "Metalúrgicos",
+    "ColoniaObrera": "Col. Obrera",
+    "Moderna": "Col. Moderna",
+    "LosAngeles": "Los Ángeles",
+    "LerdoDeTejada": "Lerdo de Tejada",
+    "HospitalMetropolitano": "Hospital Metropolitano",
+    "ParqueFundidora": "Parque Fundidora",
+}
+
+PUNTOS = {
+    "Talleres": [297, 193], "SanBernabe": [326, 219],
+    "UnidadModelo": [355, 241], "Aztlan": [382, 262],
+    "Penitenciaria": [433, 293], "AlfonsoReyes": [433, 322],
+    "Mitras": [433, 355], "SimonBolivar": [433, 391],
+    "Hospital": [432, 429], "Edison": [463, 429],
+    "Central": [503, 429], "Cuauhtemoc": [538, 438],
+    "DelGolfo": [584, 453], "FelixUGomez": [633, 460],
+    "ParqueFundidora": [680, 480], "YGriega": [724, 491],
+    "EloyCavazos": [773, 503], "LerdoDeTejada": [810, 503],
+    "Exposicion": [849, 503], "Sendero": [630, 123],
+    "SantiagoTapia": [629, 155], "SanNicolas": [615, 190],
+    "Anahuac": [598, 240], "Universidad": [582, 278],
+    "NinosHeroes": [566, 314], "Regina": [556, 355],
+    "GeneralAnaya": [547, 391], "Alameda": [537, 481],
+    "Fundadores": [534, 513], "PadreMier": [545, 548],
+    "GeneralIZaragoza": [574, 545], "SantaLucia": [607, 523],
+    "ColoniaObrera": [617, 497], "Metalurgicos": [639, 424],
+    "Moderna": [649, 387], "RuizCortines": [683, 366],
+    "LosAngeles": [713, 343], "HospitalMetropolitano": [739, 323],
+}
