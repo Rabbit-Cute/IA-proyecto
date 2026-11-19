@@ -16,11 +16,6 @@ app.add_middleware(
     allow_headers=["*"],      
 )
 
-def nombre_de(nid):
-    if nid in NOMBRES:
-        return NOMBRES[nid]
-    return re.sub(r"(?<!^)(?=[A-Z])", " ", nid)
-
 class RutaRequest(BaseModel):
     inicio: str
     fin: str
@@ -30,6 +25,12 @@ class RutaResponse(BaseModel):
     camino: List[str]
     costo_total: float
     result: List[dict]
+
+
+def nombre_de(nid):
+    if nid in NOMBRES:
+        return NOMBRES[nid]
+    return re.sub(r"(?<!^)(?=[A-Z])", " ", nid)
 
 
 def transborsoRuta(route):
@@ -99,6 +100,7 @@ def calcular_ruta(req: RutaRequest):
 
     transRuta = transborsoRuta(bestCamino)
     return {"camino": camino_limpio,"costo_total": bestCoste,"result": transRuta}
+
 
 @app.get("/estaciones")
 def obtener_estaciones():
