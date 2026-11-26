@@ -8,7 +8,7 @@ y el frontend se sirve directamente desde el mismo servidor para facilitar su de
 
 El backend utiliza [`uv`](https://github.com/astral-sh/uv) para una gestión rápida del entorno.
 
-### 1. Instalar `uv` (si no lo tienes)
+### 1. Instalar `uv`
 - **Windows (PowerShell)**:
   ```powershell
   powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
