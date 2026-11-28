@@ -3,7 +3,7 @@ const nombres = {};
 const puntos = {};
 
 async function cargarEstaciones() {
-    const res = await fetch("http://127.0.0.1:8000/estaciones");
+    const res = await fetch("/estaciones");
     const datos = await res.json();
 
     lineas = [
@@ -160,9 +160,7 @@ function horaDeLlegada(salida, minutos) {
 }
 
 async function pedirRuta(origen, destino) {
-    const url = location.port === "8000"
-        ? "/ruta"
-        : "http://127.0.0.1:8000/ruta";
+    const url = "/ruta";
 
     const res = await fetch(url, {
         method: "POST",

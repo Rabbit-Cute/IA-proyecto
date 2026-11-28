@@ -5,6 +5,8 @@ from typing import List
 from costesAestrella import GRAFO, a_estrella
 from fastapi.middleware.cors import CORSMiddleware 
 from datos import NOMBRES, PUNTOS
+from pathlib import Path
+from fastapi.responses import FileResponse
 
 app = FastAPI()
 
@@ -120,3 +122,31 @@ def obtener_estaciones():
         })
 
     return salida
+
+# Rutas para servir el frontend
+
+BASE_DIR = Path(__file__).resolve().parent
+
+
+# 1. Página principal
+@app.get("/")
+def mostrar_inicio():
+    return FileResponse(BASE_DIR / "index.html")
+
+
+# 2. Hoja de estilos
+@app.get("/style.css")
+def mostrar_css():
+    return FileResponse(BASE_DIR / "style.css")
+
+
+# 3. JavaScript
+@app.get("/app.js")
+def mostrar_js():
+    return FileResponse(BASE_DIR / "app.js")
+
+
+# 4. Mapa del metro
+@app.get("/MapaMetroMonterrey.png")
+def mostrar_mapa():
+    return FileResponse(BASE_DIR / "MapaMetroMonterrey.png")
