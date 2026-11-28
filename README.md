@@ -1,5 +1,5 @@
 # Quick start
-[https://metrorrey-upm.vercel.app/]
+https://metrorrey-upm.vercel.app/
 
 # Sistema de Rutas del Metro (Web App)
 
