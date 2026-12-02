@@ -33,8 +33,8 @@ def nombre_de(nid):
     return re.sub(r"(?<!^)(?=[A-Z])", " ", nid)
 
 
-def transborsoRuta(route):
-    rutaTransborso = []
+def transbordoRuta(route):
+    rutaTransbordo = []
     origen, currentLine = route[0].split("_")
 
     # buscar transbordo
@@ -44,7 +44,7 @@ def transborsoRuta(route):
         
         # si cambia linea -> transbordo
         if currentLine != nextLinea:
-            rutaTransborso.append({
+            rutaTransbordo.append({
                 "origen": origen,
                 "transbordo": nextStation,
                 "destino": nextStation,
@@ -53,15 +53,15 @@ def transborsoRuta(route):
             origen = nextStation
 
     destino,finalLine = route[-1].split("_")
-    if origen != destino or not rutaTransborso:
-        rutaTransborso.append({
+    if origen != destino or not rutaTransbordo:
+        rutaTransbordo.append({
             "origen": origen,
             "transbordo": None,
             "destino": destino,
             "linea": finalLine
         })
 
-    return rutaTransborso
+    return rutaTransbordo
 
 
 @app.post("/ruta")
@@ -98,7 +98,7 @@ def calcular_ruta(req: RutaRequest):
 
     camino_limpio = [estacion.split("_")[0] for estacion in bestCamino]
 
-    transRuta = transborsoRuta(bestCamino)
+    transRuta = transbordoRuta(bestCamino)
     return {"camino": camino_limpio,"costo_total": bestCoste,"result": transRuta}
 
 
