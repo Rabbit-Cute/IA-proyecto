@@ -103,25 +103,3 @@ def a_estrella(origen, destino):
                 heapq.heappush(frontera, (fVecino, gNuevo, vecino))
 
     return None, float('inf')   # Si la cola se vacía y no encontramos el destino, no hay camino
-
-# PRUEBAS
-if __name__ == "__main__":
-    pruebas = [
-        ("Talleres_L1", "Exposicion_L1"),
-        ("Talleres_L1", "HospitalMetropolitano_L3"),
-        ("Sendero_L2", "GeneralIZaragoza_L3"), 
-        ("DelGolfo_L1", "EstacionInexistente_L9"),
-    ]
-    
-    for origen, destino in pruebas:
-        camino, coste = a_estrella(origen, destino)
-        print(f"\n{'='*60}")
-        print(f"📍 {origen}  ➡️  {destino}")
-        print(f"{'='*60}")
-        
-        if camino:
-            print(f"✅ Camino ({len(camino)} estaciones):")
-            print(f"   {' -> '.join(camino)}")
-            print(f"💰 Coste total: {coste}")
-        else:
-            print("❌ No se encontró camino")

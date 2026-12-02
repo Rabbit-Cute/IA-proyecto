@@ -1,3 +1,6 @@
+# Quick start
+https://metrorrey-upm.vercel.app/
+
 # Sistema de Rutas del Metro (Web App)
 
 Aplicación web para calcular rutas de metro. 
@@ -28,4 +31,4 @@ uv sync
 uv run uvicorn main:app --reload
 ```
 
-Abre tu navegador en [http://127.0.0.1:8000].
+Abre tu navegador index.html.
